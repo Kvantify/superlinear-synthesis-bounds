@@ -1,0 +1,4 @@
+[submodule "lean/vendor/openai-math"]
+	path = lean/vendor/openai-math
+	url = https://github.com/openai/math.git
+	shallow = true

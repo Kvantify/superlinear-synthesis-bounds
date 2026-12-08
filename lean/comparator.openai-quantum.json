@@ -1,0 +1,18 @@
+{
+  "challenge_module": "OpenAIQuantumChallenge",
+  "solution_module": "OpenAIQuantumSolution",
+  "theorem_names": [
+    "Superlinear.OpenAIQuantumHeadline.exact_distinctness",
+    "Superlinear.OpenAIQuantumHeadline.exact_distinct_count",
+    "Superlinear.OpenAIQuantumHeadline.exact_sorting",
+    "Superlinear.OpenAIQuantumHeadline.exact_acyclicity",
+    "Superlinear.OpenAIQuantumHeadline.exact_distinctness_cnot",
+    "Superlinear.OpenAIQuantumHeadline.exact_sorting_cnot",
+    "Superlinear.OpenAIQuantumHeadline.coherent_distinctness"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

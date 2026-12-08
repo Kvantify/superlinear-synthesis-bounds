@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Superlinear.Headline.synthesis_comparisons",
+    "Superlinear.Headline.subset_zeta_upper",
+    "Superlinear.Headline.subset_zeta_lower",
+    "Superlinear.Headline.minimum_synthesis_comparisons",
+    "Superlinear.Headline.binary_fourier_invertible",
+    "Superlinear.Headline.binary_fourier_additive",
+    "Superlinear.Headline.binary_fourier_synthesis",
+    "Superlinear.Headline.padded_subset_zeta_synthesis",
+    "Superlinear.Headline.subset_zeta_involutive",
+    "Superlinear.Headline.subset_zeta_cost_range",
+    "Superlinear.Headline.binary_fourier_width_bounds",
+    "Superlinear.Headline.worst_case_lower",
+    "Superlinear.Headline.worst_case_order",
+    "Superlinear.Headline.cheap_cliffords_rare"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

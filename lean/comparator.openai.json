@@ -1,0 +1,17 @@
+{
+  "challenge_module": "OpenAIChallenge",
+  "solution_module": "OpenAISolution",
+  "theorem_names": [
+    "Superlinear.OpenAIHeadline.binary_fourier_additive",
+    "Superlinear.OpenAIHeadline.binary_fourier_synthesis",
+    "Superlinear.OpenAIHeadline.binary_fourier_width_bounds",
+    "Superlinear.OpenAIHeadline.subset_zeta_lower",
+    "Superlinear.OpenAIHeadline.padded_subset_zeta_synthesis",
+    "Superlinear.OpenAIHeadline.subset_zeta_cost_range"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

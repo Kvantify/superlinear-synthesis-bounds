@@ -1,0 +1,233 @@
+% Self-contained manuscript. Compile twice with pdflatex.
+% Bibliography is included below. No figures or external data are required.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\usepackage[letterpaper,textwidth=5.5in,top=.78in,bottom=1.02in]{geometry}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\Lxor}{L_{\oplus}}
+\newcommand{\dlin}{d_{\mathrm{lin}}}
+\newcommand{\dcl}{d_{\mathrm{Cl}}}
+\newcommand{\CNOT}{\mathrm{CNOT}}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\title[Superlinear lower bounds for CNOT synthesis]{\large Superlinear lower bounds for CNOT synthesis\\from additive complexity}
+\date{December 7, 2026}
+\hypersetup{pdftitle={Superlinear lower bounds for CNOT synthesis from additive complexity},
+ pdfsubject={A research note on binary linear circuits and Clifford synthesis},
+ pdfkeywords={additive complexity, CNOT synthesis, Clifford operators, subset zeta transform}}
+\begin{document}
+\begin{abstract}
+We derive lower bounds for exact CNOT synthesis from recent lower bounds on the additive complexity of explicit binary matrices. For an invertible matrix $A$, a CNOT circuit of size $g$ gives an XOR circuit of size at most $g$. We show that a Clifford circuit for the same basis permutation gives an XOR circuit of size at most $4g$ when $g$ counts only CNOTs and all single-qubit Clifford gates are free. The proof follows three binary linear forms on each qubit under Pauli conjugation. Applied to the subset zeta transform on $n=2^k$ coordinates, the transfers give an $\Omega(n\sqrt{\log n})$ lower bound in both synthesis models, conditional on the tensor-geometry input to the recent additive bound. We also give the deduction for a binary representation of a finite Fourier transform. A finite-field tensor-network bound gives superlinear multiqubit gate counts for exact distinctness, sorting, distinct-word counting, and graph acyclicity over fixed finite quantum gate sets.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+How many CNOT gates are needed to implement a specified linear permutation of computational basis states? There are two natural minima. One may synthesize the permutation using only CNOT gates, or one may also insert single-qubit Clifford gates at no cost. In the latter model an intermediate circuit can leave the computational basis. A lower bound on the length of a CNOT-only implementation therefore requires a further argument if it is to apply to the larger gate set.
+
+Gowers \cite[p.~108]{gowers}, crediting Wigderson, asks for an explicit family of invertible binary matrices that require a superlinear number of elementary row operations to reduce to the identity. Over $\F_2$, a row addition is a CNOT and a row swap costs three CNOTs, so this is equivalent to the superlinear lower-bound question for CNOT-only synthesis. Aaronson and Gottesman \cite[Sec.~VIII, item~(6)]{ag} discuss superlinear size lower bounds for explicit functions in both CNOT and stabilizer circuits.
+
+Let $A\in\GL_n(\F_2)$ and let $U_A\ket{x}=\ket{Ax}$, with $x$ a column vector. Write $\Lxor(A)$ for the minimum number of binary XOR gates computing $Ax$, $\dlin(A)$ for the minimum number of CNOTs implementing $A$ in place, and $\dcl(U)$ for the minimum number of CNOTs implementing a Clifford operator $U$ with free single-qubit Clifford gates. Both quantum synthesis models use the $n$ data qubits, with full connectivity and no ancillary qubits. We allow an overall phase in exact Clifford synthesis. J{\o}rgensen \cite{july} gives a general lift from additive complexity to reversible synthesis, including singular matrices. His subsequent work \cite{october} proves NP-completeness of the gate-budget decision problem in the Clifford model. Here we seek a lower bound as a function of $n$ for one specified family of targets.
+
+\begin{theorem}\label{thm:main}
+For every $A\in\GL_n(\F_2)$,
+\begin{equation}\label{eq:main}
+  \Lxor(A)\leq \dlin(A),\qquad
+  \tfrac14\Lxor(A)\leq\dcl(U_A)\leq\dlin(A).
+\end{equation}
+Let $n=2^k$ and let $Z_k$ have rows and columns indexed by subsets of $\{1,\ldots,k\}$, with entry $Z_k[S,T]=1$ precisely when $T\subseteq S$. Under the hypothesis of Tomar's Theorem~5.5 \cite{tomar}, there is a constant $c>0$ such that
+\[
+  \dcl(U_{Z_k})\geq c n\sqrt{\log n},\qquad
+  \dlin(Z_k)\geq c n\sqrt{\log n}.
+\]
+\end{theorem}
+
+\emph{Provenance.}
+The first comparison in \eqref{eq:main} is Proposition~2.2 of \cite{july}. For Clifford synthesis, the tableau simulation of Bravyi and Maslov \cite[Lem.~11]{bm} already gives $\dcl(U_A)=\Omega(\Lxor(A))$. It simulates a circuit containing $g$ CNOTs with $O(g)$ binary additions on $2n$ coordinates. On input $(x,0)$ the first $n$ output coordinates give $Ax$. Proposition~\ref{prop:four} gives the explicit bound $\Lxor(A)\leq 4g$ by tracking three binary linear forms per qubit under the Pauli update rules of Aaronson and Gottesman \cite[Sec.~III]{ag}. A single-qubit Clifford permutes these forms freely, and each CNOT requires at most four XORs.
+
+The superlinear additive input is external. OpenAI's November 2026 preprints on tensor geometry \cite{geometry} and finite Fourier transforms \cite{fourier} supply the lower-bound machinery. Tomar \cite[Thm.~5.5]{tomar} derives the bound for $Z_k$ under his Hypothesis~F, the two-dimensional case of Theorem~1.2 of \cite{geometry}, using the companion results specified in \cite[Sec.~2.2]{tomar}. Tomar credits Zhao \cite[Prop.~5.2]{zhao} with an earlier deduction for $Z_k$ from the Fourier theorem. We use these additive lower bounds as stated. The comparisons in \eqref{eq:main} hold independently of them.
+
+Theorem~2.2 of OpenAI's matrix multiplication preprint \cite{mm} gives a volume bound for tensor networks testing list distinctness. Weis \cite{weis} derives Boolean gate lower bounds for element distinctness, sorting, counting distinct words, and testing graph acyclicity from this theorem. Bhattacharjee \cite{bhattacharjee} records both the Boolean and the binary XOR conclusions and attributes the XOR bound to the Fourier paper. Section~\ref{sec:distinctness} gives the corresponding multiqubit gate lower bounds for exact quantum circuits.
+
+\section{Additive complexity}\label{sec:additive}
+
+An XOR circuit starts with $x_1,\ldots,x_n$. Each gate takes the sum over $\F_2$ of two previously available values. Values may be used any number of times, and designated values give the output. Depth and cancellation are unrestricted. We allow the zero form for convenience. For matrices with no zero rows this convention leaves the minimum unchanged: discard zero-valued wires and bypass each sum with a zero operand. All logarithms below have base two.
+
+For the subset zeta transform, a single fixed entry test describes the entire family. Equivalently, in the order given by bit strings of length $k$,
+\begin{equation}\label{eq:zeta}
+ Z_k=\begin{pmatrix}1&0\\1&1\end{pmatrix}^{\!\otimes k},
+ \qquad (Z_kx)_S=\bigoplus_{T\subseteq S}x_T .
+\end{equation}
+The two-by-two matrix in \eqref{eq:zeta} squares to the identity over $\F_2$, so $Z_k^{-1}=Z_k$. Tomar's Theorem~5.5, under the input identified above, gives $\Lxor(Z_k)=\Omega(n\sqrt{\log n})$. His Theorem~5.9 gives the additive upper bound $O_\varepsilon(n(\log n)^{1/2+\varepsilon})$ for each $\varepsilon>0$, without Hypothesis~F. Earlier, Sergeev \cite{sergeev} obtained $3n-o(n)$ for this matrix and $5n-o(n)$ for a different explicit binary matrix family.
+
+A second invertible family gives a short derivation directly from the Fourier lower bound. The construction and its bounds appear in Tomar's Corollary~5.8. Tomar traces the binary construction to Cruz \cite{cruz} and also credits B.~Weisz \cite{weisz} for the lower bound. We give the field reduction to specify the direction in which the gate count transfers.
+
+\begin{proposition}[Binary Fourier transform]\label{prop:fourier}
+Let $G=(\mathbb Z/3\mathbb Z)^k$, let $m=3^k$, and choose $\omega\in\F_4$ of order three. Put
+\[
+ F_k[u,v]=\omega^{u\cdot v}\quad(u,v\in G)
+\]
+where the dot product is taken modulo three. Let $B_k$ be the $2m\times 2m$ binary matrix of $F_k$ in the basis $(1,\omega)$ on each coordinate. Then $B_k$ is invertible. Assuming the lower bound in Theorem~1.1 of \cite{fourier}, it satisfies $\Lxor(B_k)=\Omega(n\sqrt{\log n})$ for $n=2m$.
+\end{proposition}
+
+\begin{proof}
+Character orthogonality gives $F_k\overline F_k=mI$, where the bar replaces $\omega$ by $\omega^2$. Since $m$ is odd, it is a unit in $\F_4$. Thus $F_k$ is invertible, and the same is true of its binary coordinate matrix. Each entry of $B_k$ is specified by $u\cdot v$ and a fixed two-by-two multiplication matrix.
+
+Write $F_k=P+\omega Q$ with binary matrices $P,Q$. Suppose an XOR circuit of size $s$ computes $B_k$. Interpret its gates as additions in $\F_4$. The coefficients of every wire are still the same zeros and ones, as follows by induction over the gates. Feed the formal inputs $z_j\in\F_4$ into the first coordinate of each pair and set the second coordinate to zero. On an input of the form $(e_j,0)$ the two output coordinates encode the $j$th column of $F_k$. By $\F_4$-linearity the output on arbitrary $z$ is therefore $(Pz,Qz)$ in the respective coordinates. One weighted gate per pair forms $(Pz)_j+\omega(Qz)_j$. We have obtained a circuit for $F_k$ of size at most $s+m$ in the model that counts each binary gate $a u+b v$ as one gate.
+
+The field contains a primitive root of order equal to the exponent of $G$, and $m$ is invertible in the field. Theorem~1.1 of \cite{fourier} therefore gives $s+m\geq c m\sqrt{\log m}$ for some $c>0$. Subtracting $m$ and putting $n=2m$ proves the claim.
+\end{proof}
+
+OpenAI's formalization notes \cite{scope} list the individual finite Fourier lower bound, including the field hypotheses used here, among the results covered by Lean. This refers to the Fourier input in Proposition~\ref{prop:fourier}. The proof above and the CNOT comparisons below are mathematical deductions given in this note.
+
+\section{Reversible linear synthesis}\label{sec:linear}
+
+J{\o}rgensen \cite[Prop.~2.2]{july} gives $\Lxor(A)\leq\dlin(A)$ for every invertible binary matrix $A$, since each CNOT computes one XOR on its target wire. Both $Z_k$ and $B_k$ are invertible, so the comparison applies at their original widths. For a singular matrix $A$ of order $n$, the embedding in \cite[Lemmas~3.1 and~3.2]{july} gives an invertible matrix $M$ of order $N=n+\operatorname{corank}(A)$ with $\dlin(M)\geq\Lxor(A)-1$.
+
+\section{Clifford synthesis}\label{sec:clifford}
+
+A Clifford maps Pauli operators to Pauli operators under conjugation. Up to phase, write an $n$-qubit Pauli as $X(p)Z(q)$, where $X(p)=\bigotimes_i X^{p_i}$, $Z(q)=\bigotimes_i Z^{q_i}$, and $p,q\in\F_2^n$. For $U_A$, direct action on a basis vector gives
+\begin{equation}\label{eq:pauli}
+  U_A X(v) U_A^\dagger=X(Av),\qquad
+  U_A Z(w) U_A^\dagger=Z(A^{-\mathsf T}w).
+\end{equation}
+Thus in the ordering $(p,q)$ the symplectic matrix of $U_A$ is
+$\rho(A)=\operatorname{diag}(A,A^{-\mathsf T})$, as in \cite[Sec.~2]{october}. J{\o}rgensen \cite[Sec.~3]{october} observes that local Clifford gates preserve the plane spanned by the two label rows of each qubit. We exploit its three nonzero linear functionals in the proof below. The $X$-component of \eqref{eq:pauli} alone recovers the desired classical output. This permits us to ignore Pauli signs throughout the simulation.
+
+\begin{proposition}\label{prop:four}
+If a circuit of CNOTs and single-qubit Clifford gates realizes $U_A$ and contains $g$ CNOTs, then $\Lxor(A)\leq 4g$.
+\end{proposition}
+
+\begin{proof}
+Conjugate the symbolic input Pauli $X(v)$ through the gates in circuit order, so every current Pauli exponent is a binary linear form in $v$. On each qubit $i$, maintain the three forms
+\[
+ (p_i,q_i,r_i),\qquad r_i=p_i+q_i.
+\]
+Initially these are $(v_i,0,v_i)$. Up to signs a single-qubit Clifford acts invertibly on the pair $(p_i,q_i)$. An invertible two-by-two binary matrix permutes the three nonzero linear functionals on $\F_2^2$. Its entire action on the stored triple can therefore be implemented by relabeling the three available wires, even when two have equal values.
+
+Now apply a CNOT with control $c$ and target $t$. The target $X$-exponent acquires $p_c$, and the control $Z$-exponent acquires $q_t$ \cite[Sec.~III]{ag}. Using primes for the values after the gate gives
+\begin{align*}
+  (p'_c,q'_c,r'_c)&=(p_c,\ q_c+q_t,\ r_c+q_t),\\
+  (p'_t,q'_t,r'_t)&=(p_t+p_c,\ q_t,\ r_t+p_c).
+\end{align*}
+The four sums on the right use only pre-gate values. All other wires are retained. After the last gate, \eqref{eq:pauli} identifies the $p$-coordinates with $Av$. Designating these coordinates as the outputs yields an XOR circuit of size at most $4g$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Section~\ref{sec:linear} gives the first inequality. Minimizing $g$ in Proposition~\ref{prop:four} gives the second, and every CNOT-only implementation is admissible in the Clifford model. For $A=Z_k$, substitute the additive lower bound of \cite[Thm.~5.5]{tomar}. The factor four is absorbed in the constant.
+\end{proof}
+
+\begin{corollary}\label{cor:both}
+Under the Fourier lower bound of Proposition~\ref{prop:fourier}, the binary Fourier family on $n=2\cdot 3^k$ wires also satisfies
+$\dlin(B_k)=\Omega(n\sqrt{\log n})$ and
+$\dcl(U_{B_k})=\Omega(n\sqrt{\log n})$.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:main} to $B_k$ and use Proposition~\ref{prop:fourier}.
+\end{proof}
+
+The powers of two in Theorem~\ref{thm:main} also give a family at every width $N\geq2$. Set $k=\lfloor\log N\rfloor$ and use $Z_k\oplus I_{N-2^k}$, omitting the identity block at equality. Its entry test is still explicit. Setting the last inputs to zero and retaining the first $2^k$ outputs turns any XOR circuit for this operator into one for $Z_k$. Since $2^k>N/2$, the padded operator has additive complexity $\Omega(N\sqrt{\log N})$ under the same hypothesis. Applying \eqref{eq:main} gives the corresponding two CNOT lower bounds even when the circuit uses the identity-block wires as intermediate storage.
+
+\section{Comparison with worst-case synthesis}\label{sec:worst}
+
+For the subset zeta transform, an explicit in-place circuit gives an upper bound in both synthesis models. For each $i=1,\ldots,k$, apply CNOTs from $S\setminus\{i\}$ to $S$ for all $S$ containing $i$. These $n/2$ gates are disjoint. Stage $i$ applies the two-by-two factor of \eqref{eq:zeta} in tensor coordinate $i$, so the $k$ stages implement $Z_k$. Together with Theorem~\ref{thm:main}, this yields, under its additive input,
+\begin{equation}\label{eq:range}
+  c n\sqrt{\log n}\ \leq\ \dcl(U_{Z_k})\ \leq\ \dlin(Z_k)
+  \ \leq\ \tfrac{n}{2}\log n .
+\end{equation}
+The upper bound in \eqref{eq:range} uses only the in-place construction and is unconditional.
+
+Aaronson and Gottesman \cite[Cor.~9]{ag}, using the linear reversible synthesis of Patel, Markov and Hayes \cite{pmh}, give a worst-case upper bound of $O(n^2/\log n)$ gates. Counting gives the matching order even when only CNOTs are charged. Indeed, combine the single-qubit Cliffords into a final local layer while conjugating each intervening CNOT by local gates on its two wires. Up to global phase, a circuit with at most $g$ CNOTs then has at most $24^n(Cn^2)^{g+1}$ descriptions for an absolute $C$. Already the subgroup of basis permutations $U_A$ contains
+\[
+  |\GL_n(\F_2)|=\prod_{j=0}^{n-1}(2^n-2^j)=2^{n^2-O(1)}
+\]
+distinct operators. For sufficiently small $c_0>0$, a vanishing fraction can be described with $g\leq c_0 n^2/\log n$. This counting argument supplies existence. Inequality~\eqref{eq:range} supplies a named family with superlinear cost, and its explicit circuit puts it strictly below the worst-case order.
+
+\section{Exact quantum lower bounds from element distinctness}\label{sec:distinctness}
+
+For $w\geq1$, let $D_w\colon\{0,1\}^{N_w}\to\{0,1\}$ test whether the $2^w$ words of $2w$ bits in its input are pairwise distinct, where $N_w=2w\,2^w$. Fix a finite library $\mathcal G$ of unitary gates of bounded arity, independent of $w$. The input $x$ is supplied as $\ket{x}$, with any number of ancillas initialized to $\ket{0}$. A circuit applies gates from $\mathcal G$ to any ordered tuple of distinct qubits and measures one designated output qubit in the computational basis at the end. Exactness means that the outcome is $D_w(x)$ with probability one for every $x$. The other qubits may finish in arbitrary states. We count the gates acting on at least two qubits and allow single-qubit gates from $\mathcal G$ at no cost.
+
+\begin{theorem}[Exact quantum element distinctness]\label{thm:distinctness}
+Assume the list-distinctness volume bound of \cite[Thm.~2.2]{mm}. For every fixed finite gate library $\mathcal G$ there are constants $c,\sigma>0$ such that, for all sufficiently large $w$, every exact quantum circuit for $D_w$ in this model uses at least $cN_w(\log N_w)^\sigma$ multiqubit gates.
+\end{theorem}
+
+\begin{proof}
+By Markov and Shi \cite[Prop.~3.5]{markovshi}, the measurement network with $\lvert1\rangle\langle1\rvert$ on the designated output and the identity on every other output contracts to the acceptance probability for each fixed input. Write each unitary channel as a gate tensor and its entrywise conjugate. For each data qubit, a three-leg equality tensor sets the two input indices to a common exterior bit $x_i$. Pin both indices of each ancillary input to zero. By exactness the resulting network represents $D_w$ on its $N_w$ exterior bits.
+
+Let $g$ be the number of multiqubit gates and $r$ the maximum arity of a gate in $\mathcal G$. An ancilla touched only by single-qubit gates contributes a factor of one and can be dropped, except if it is the designated output. Hence at most $N_w+rg+1$ wires are needed. Combine the single-qubit gates along each wire segment between multiqubit gates, including the initial and final segments, into a single tensor. The two copies then have $O_{\mathcal G}(N_w+g)$ vertices and wires, with bounded arity.
+
+Let $R$ be the ring generated over $\mathbb Z$ by the gate entries in $\mathcal G$ and their complex conjugates. By Conrad's Corollary~5.2 \cite{conrad}, $R$ admits a homomorphism to a finite field $K$. Fix this map once for $\mathcal G$. Applying it entrywise commutes with tensor contraction and preserves zero and one, so the resulting network over $K$ still computes $D_w$ exactly on every input.
+
+Every bounded-arity binary tensor can be replaced by a trivalent network of constant volume over $K$. For each possible setting of its legs, compute the indicator of that setting with binary AND, NOT, and equality tensors for copying. Attach a unary weight to each indicator that is one on zero and the corresponding tensor entry on one. The indicators have a unique assignment for each setting of the exterior bits, with exactly one indicator equal to one, so the contraction gives the desired entry. The resulting trivalent network for $D_w$ has volume $O_{\mathcal G}(N_w+g)$.
+
+The one-list case of \cite[Thm.~2.2]{mm} gives $N_ww^\sigma$ as a lower bound for this volume for some $\sigma>0$ and all sufficiently large $w$. Thus $N_w+g=\Omega(N_ww^\sigma)$. Absorb the $N_w$ term and use $\log N_w=\Theta(w)$ to obtain the claimed bound.
+\end{proof}
+
+For the Clifford+$T$ library $\{H,S,T,\CNOT\}$, Theorem~\ref{thm:distinctness} is a lower bound on CNOT count. It also applies to an exact implementation of the coherent oracle $\ket{x,b}\mapsto\ket{x,b\oplus D_w(x)}$, since initializing $b$ to zero and measuring it decides $D_w$.
+
+For sorting, the circuit has a designated $N_w$-qubit output register. On every computational basis input, including lists with repeated words, measuring this register at the end must return the input words in nondecreasing order as unsigned integers with probability one. As above, the circuit may use any number of zero-initialized ancillas and leave the other qubits in arbitrary states.
+
+\begin{corollary}[Exact quantum sorting]\label{cor:sorting}
+Assume the list-distinctness volume bound of \cite[Thm.~2.2]{mm}. For every fixed finite gate library $\mathcal G$ of bounded arity there are constants $c,\sigma>0$ such that, for all sufficiently large $w$, every exact quantum circuit over $\mathcal G$ sorting $2^w$ words of $2w$ bits uses at least $cN_w(\log N_w)^\sigma$ multiqubit gates, where $N_w=2w\,2^w$. For $\mathcal G=\{H,S,T,\CNOT\}$ this is a lower bound on CNOT count.
+\end{corollary}
+
+\begin{proof}
+We use the adjacent-word test with which Weis \cite{weis} proves the Boolean sorting lower bound for these same word lengths. Before measurement, append a reversible circuit that sets a flag if all adjacent words differ. Over $X$, CNOT and Toffoli, testing each pair costs $O(w)$ gates, and taking the conjunction of the $2^w-1$ inequality bits costs $O(2^w)$ gates. A sorted list has a repeated word exactly when two adjacent words agree, so measuring the flag gives $D_w(x)$ exactly. If the sorter uses $g$ multiqubit gates, the resulting circuit uses $g+O(N_w)$ over the fixed finite library $\mathcal G\cup\{X,\CNOT,\mathrm{Toffoli}\}$. Apply Theorem~\ref{thm:distinctness} to this library and absorb the linear term for sufficiently large $w$.
+\end{proof}
+
+Earlier quantum sorting bounds use other cost measures. For $m$ words, H{\o}yer, Neerbek and Shi \cite{hns} prove an $\Omega(m\log m)$ lower bound on binary comparisons in the comparison model. At $m=2^w$ this quantity is linear in $N_w$. Klauck, {\v S}palek and de Wolf \cite{ksw} prove the time--space tradeoff $T^2S=\Omega(m^3)$ in a quantum query model. Corollary~\ref{cor:sorting} counts all multiqubit gates in a circuit with direct access to the input bits and unrestricted workspace.
+
+Weis \cite{weis} also reduces element distinctness to counting distinct words and to testing an undirected edge list for acyclicity. In the exact quantum model both reductions preserve the multiqubit gate count.
+
+\begin{corollary}[Exact counting of distinct words]\label{cor:count-distinct}
+Under the hypothesis of Theorem~\ref{thm:distinctness}, fix a finite bounded-arity gate library $\mathcal G$. There are constants $c,\sigma>0$ such that, for all sufficiently large $w$, every exact quantum circuit over $\mathcal G$ that outputs in binary the number of distinct words among $2^w$ words of $2w$ bits uses at least $cN_w(\log N_w)^\sigma$ multiqubit gates.
+\end{corollary}
+
+\begin{proof}
+The count $K$ lies between $1$ and $2^w$. Its output bit of weight $2^w$ is one precisely when all the words are distinct. Measuring this qubit gives $D_w(x)$ with probability one, so Theorem~\ref{thm:distinctness} applies directly.
+\end{proof}
+
+\begin{corollary}[Exact undirected graph acyclicity]\label{cor:acyclicity}
+Under the hypothesis of Theorem~\ref{thm:distinctness}, let $m=2^w$ and encode an undirected graph by a list of $2m$ edges, each a pair of $(2w+1)$-bit vertex labels. The input length is $M=4m(2w+1)$ bits. For each fixed finite bounded-arity gate library $\mathcal G$ there are constants $c,\sigma>0$ such that, for all sufficiently large $w$, deciding acyclicity exactly requires at least $cM(\log M)^\sigma$ multiqubit gates. The bound holds even for simple bipartite graphs promised to be trees or to contain a four-cycle, taking the vertex set to be the labels occurring in the list.
+\end{corollary}
+
+\begin{proof}
+Index the words $x_i$ by $i\in\{0,1\}^w$. Use the root label $r=0\,1^w0^w$, the position labels $a_i=0\,0^w i$, and the value labels $b_y=1\,y$ for $y\in\{0,1\}^{2w}$, with juxtaposition denoting concatenation. For each $i$ put the edges $\{r,a_i\}$ and $\{a_i,b_{x_i}\}$ in the list. The position vertices form one side of a bipartition. If all words are distinct, the graph consists of $m$ paths of length two sharing only the root, so it is a tree. If $x_i=x_j$ for $i\ne j$, the vertices $r,a_i,b_{x_i},a_j$ form a four-cycle.
+
+Each input bit appears once in the edge list. All remaining bits are constants, which can be prepared from zero using only $X$ gates. An acyclicity circuit over $\mathcal G$ thus decides $D_w$ over the fixed library $\mathcal G\cup\{X\}$ with the same multiqubit gate count. Since $M=\Theta(N_w)$, Theorem~\ref{thm:distinctness} gives the claimed bound.
+\end{proof}
+
+For the library $\{H,S,T,\CNOT\}$, Corollaries~\ref{cor:count-distinct} and~\ref{cor:acyclicity} both give CNOT lower bounds.
+
+\begin{thebibliography}{99}
+\bibitem{july} S.~F.~J{\o}rgensen, \emph{Lower bounds for the CNOT-complexity of linear reversible operators}, \source{https://arxiv.org/abs/2607.22248}{arXiv:2607.22248}, July 2026.
+\bibitem{october} S.~F.~J{\o}rgensen, \emph{Clifford synthesis is NP-complete}, \source{https://arxiv.org/abs/2610.40886}{arXiv:2610.40886}, October 2026.
+\bibitem{tomar} T.~S.~Tomar, \emph{Lower bounds for inner product and Kronecker powers: composite moduli, threshold gates, and linear circuits of every depth}, \source{https://arxiv.org/abs/2612.00720v3}{arXiv:2612.00720v3}, December 3, 2026.
+\bibitem{ag} S.~Aaronson and D.~Gottesman, \emph{Improved simulation of stabilizer circuits}, Phys. Rev. A \textbf{70} (2004), 052328. \source{https://doi.org/10.1103/PhysRevA.70.052328}{doi:10.1103/PhysRevA.70.052328}.
+\bibitem{geometry} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, \source{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{OpenAI Math Release preprint}, November 24, 2026.
+\bibitem{fourier} OpenAI, \emph{The logarithmic exponent of finite Fourier transforms}, \source{https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf}{OpenAI Math Release preprint}, November 24, 2026.
+\bibitem{zhao} C.~Zhao, \emph{Rank-sensitive tensor-product transforms and fast subset convolution}, research note, November 26, 2026. \source{https://doi.org/10.5281/zenodo.24544731}{doi:10.5281/zenodo.24544731}. Attribution of Proposition~5.2 as in \cite[Sec.~5.3]{tomar}.
+\bibitem{mm} OpenAI, \emph{The matrix multiplication exponent is nine fourths}, \source{https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf}{OpenAI Math Release preprint}, November 24, 2026.
+\bibitem{conrad} K.~Conrad, \emph{Maximal ideals in polynomial rings}, \source{https://kconrad.math.uconn.edu/blurbs/ringtheory/maxideal-polyring.pdf}{expository note}, Corollary~5.2.
+\bibitem{weis} D.~Weis, \emph{The list-distinctness theorem behind $\omega=9/4$ implies superlinear Boolean circuit lower bounds}, \source{https://github.com/danielweis/list-distinctness-circuits}{research note and Lean development}, November 25, 2026.
+\bibitem{bhattacharjee} D.~Bhattacharjee, \emph{Superlinear circuit lower bounds for element distinctness}, \source{https://www.preprints.org/manuscript/202611.0576/v4}{Preprints.org, version 4}, December 4, 2026. \source{https://doi.org/10.20944/preprints202611.0576.v4}{doi:10.20944/preprints202611.0576.v4}.
+\bibitem{sergeev} I.~S.~Sergeev, \emph{Lower bounds for additive complexity of linear operators and bilinear algorithms for matrix and polynomial multiplication over $GF(2)$}, Math. Notes \textbf{118} (2025), 848--862. \source{https://doi.org/10.1134/S0001434625605143}{doi:10.1134/S0001434625605143}.
+\bibitem{cruz} C.~Cruz, \emph{Superlinear XOR circuit lower bounds and superlinear rigidity for an explicit matrix over $\F_2$}, \source{https://github.com/SeniorMars/ai-research/blob/main/08-xor-circuit-lower-bound/xor-circuit-lower-bound.pdf}{research note}, November 24, 2026, revised November 25. See also \cite[Cor.~5.8 and ref.~34]{tomar}.
+\bibitem{weisz} B.~Weisz, \emph{Field descent for linear circuits}, \source{https://doi.org/10.5281/zenodo.24647533}{Zenodo record 24647533}, November 29, 2026. See \cite[Cor.~5.8 and ref.~83]{tomar}.
+\bibitem{scope} OpenAI, \emph{Euclidean tensor geometry and its applications to complexity and combinatorics}, \source{https://github.com/openai/math/blob/main/lean/docs/379.md}{Lean formalization scope, family 379}, 2026. See the section on finite Fourier transforms.
+\bibitem{pmh} K.~N.~Patel, I.~L.~Markov and J.~P.~Hayes, \emph{Optimal synthesis of linear reversible circuits}, Quantum Inf. Comput. \textbf{8} (2008), 282--294. \source{https://arxiv.org/abs/quant-ph/0302002}{arXiv:quant-ph/0302002}.
+\bibitem{gowers} W.~T.~Gowers, \emph{Rough structure and classification}, Geom. Funct. Anal., GAFA 2000 Special Volume, Part~I (2000), 79--117. \source{https://link.springer.com/chapter/10.1007/978-3-0346-0422-2_4}{Springer reprint}.
+\bibitem{bm} S.~Bravyi and D.~Maslov, \emph{Hadamard-free circuits expose the structure of the Clifford group}, IEEE Trans. Inform. Theory \textbf{67} (2021), 4546--4563. \source{https://arxiv.org/abs/2003.09412}{arXiv:2003.09412}.
+\bibitem{markovshi} I.~L.~Markov and Y.~Shi, \emph{Simulating quantum computation by contracting tensor networks}, SIAM J. Comput. \textbf{38} (2008), 963--981. \source{https://arxiv.org/abs/quant-ph/0511069}{arXiv:quant-ph/0511069}.
+\bibitem{hns} P.~H{\o}yer, J.~Neerbek and Y.~Shi, \emph{Quantum complexities of ordered searching, sorting, and element distinctness}, ICALP 2001, Lecture Notes in Comput. Sci. \textbf{2076} (2001), 346--357. \source{https://arxiv.org/abs/quant-ph/0102078}{arXiv:quant-ph/0102078}.
+\bibitem{ksw} H.~Klauck, R.~{\v S}palek and R.~de Wolf, \emph{Quantum and classical strong direct product theorems and optimal time-space tradeoffs}, SIAM J. Comput. \textbf{36} (2007), 1472--1493. \source{https://arxiv.org/abs/quant-ph/0402123}{arXiv:quant-ph/0402123}.
+\end{thebibliography}
+\end{document}

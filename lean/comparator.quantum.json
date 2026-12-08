@@ -1,0 +1,18 @@
+{
+  "challenge_module": "QuantumChallenge",
+  "solution_module": "QuantumSolution",
+  "theorem_names": [
+    "Superlinear.QuantumHeadline.exact_distinctness",
+    "Superlinear.QuantumHeadline.exact_distinct_count",
+    "Superlinear.QuantumHeadline.exact_sorting",
+    "Superlinear.QuantumHeadline.exact_acyclicity",
+    "Superlinear.QuantumHeadline.exact_distinctness_cnot",
+    "Superlinear.QuantumHeadline.exact_sorting_cnot",
+    "Superlinear.QuantumHeadline.coherent_distinctness"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
